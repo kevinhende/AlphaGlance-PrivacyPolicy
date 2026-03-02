@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaGlance — Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0c0f14;
+            --surface: #141820;
+            --surface-hover: #1a1f2a;
+            --border: #1e2430;
+            --text: #e2e4e9;
+            --text-muted: #8a8f9c;
+            --accent: #3b82f6;
+            --accent-dim: rgba(59, 130, 246, 0.12);
+            --green: #22c55e;
+            --green-dim: rgba(34, 197, 94, 0.12);
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, 0.1);
+            --amber: #f59e0b;
+            --amber-dim: rgba(245, 158, 11, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .noise {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 9999;
+        }
+
+        .glow-top {
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(ellipse, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header {
+            position: relative;
+            z-index: 1;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 0;
+        }
+
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            color: #fff;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text {
+            font-family: 'DM Serif Display', serif;
+            font-size: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 5px 12px;
+            border-radius: 100px;
+            background: var(--green-dim);
+            color: var(--green);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            padding: 72px 0 48px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(32px, 5vw, 44px);
+            font-weight: 400;
+            letter-spacing: -0.5px;
+            margin-bottom: 16px;
+            color: #fff;
+        }
+
+        .hero .subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 540px;
+            margin: 0 auto 24px;
+        }
+
+        .hero .effective-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            padding-bottom: 80px;
+        }
+
+        section {
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: border-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .section-label .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 24px;
+            font-weight: 400;
+            color: #fff;
+            margin-bottom: 16px;
+            letter-spacing: -0.3px;
+        }
+
+        p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 0;
+        }
+
+        .list li {
+            position: relative;
+            padding: 10px 0 10px 28px;
+            color: var(--text-muted);
+            font-size: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .list li:first-child {
+            padding-top: 0;
+        }
+
+        .list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .list.green li::before {
+            background: var(--green);
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.3);
+        }
+
+        .list.red li::before {
+            background: var(--red);
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+        }
+
+        .list.blue li::before {
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .list li strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: var(--accent-dim);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-top: 16px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .highlight-box.green {
+            background: var(--green-dim);
+            border-color: rgba(34, 197, 94, 0.15);
+        }
+
+        .highlight-box.amber {
+            background: var(--amber-dim);
+            border-color: rgba(245, 158, 11, 0.15);
+        }
+
+        .api-card {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .api-item {
+            flex: 1;
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .api-item .api-name {
+            font-weight: 700;
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .api-item .api-url {
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 10px;
+            font-family: monospace;
+        }
+
+        .api-item .api-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .perm-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .perm-item {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .perm-key {
+            font-family: 'DM Sans', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-dim);
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            margin-top: 1px;
+        }
+
+        .perm-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 640px) {
+            .card {
+                padding: 24px 20px;
+            }
+
+            .hero {
+                padding: 48px 0 32px;
+            }
+
+            .api-card {
+                flex-direction: column;
+            }
+
+            header .container {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="glow-top"></div>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">AG</div>
+                <span class="logo-text">AlphaGlance</span>
+            </a>
+            <span class="badge">Zero Data Collection</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">AlphaGlance is a free, informational Chrome extension that displays foreign exchange rates, charts, and currency conversion tools.</p>
+            <p class="effective-date">Effective: July 2025</p>
+        </div>
+    </div>
+
+    <main>
+        <div class="container">
+
+            <!-- Intro disclaimer -->
+            <section>
+                <div class="card">
+                    <div class="highlight-box amber">
+                        AlphaGlance is <strong>NOT</strong> a trading platform, financial advisor, or brokerage service. It does not execute trades, manage funds, or provide investment recommendations.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Stored -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> Local Storage</div>
+                    <h2>Data Stored on Your Device</h2>
+                    <p>All data is stored locally on your device via <strong>chrome.storage.local</strong> and is never transmitted to any external server:</p>
+                    <ul class="list green">
+                        <li><strong>Settings</strong> — theme, language, base currency, update interval, chart preferences</li>
+                        <li><strong>Watchlist</strong> — your selected currency pairs</li>
+                        <li><strong>Rate history</strong> — accumulated exchange rate snapshots (up to 7 days) used to render charts and calculate technical indicators</li>
+                        <li><strong>Cache</strong> — temporarily cached API responses to reduce network requests</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Data NOT Collected -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> Zero Collection</div>
+                    <h2>Data NOT Collected</h2>
+                    <p>This extension does <strong>NOT</strong> collect, transmit, or store:</p>
+                    <ul class="list red">
+                        <li>Personal information (name, email, address, phone)</li>
+                        <li>Login credentials, passwords, or API keys</li>
+                        <li>Browsing history, cookies, or web activity</li>
+                        <li>Financial account details or brokerage credentials</li>
+                        <li>Analytics, telemetry, or usage tracking data</li>
+                    </ul>
+                    <div class="highlight-box green">
+                        We operate no servers and have no backend. There is nowhere for your data to be sent.
+                    </div>
+                </div>
+            </section>
+
+            <!-- External APIs -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> External Services</div>
+                    <h2>External Services &amp; APIs</h2>
+                    <p>The extension connects to two free, public APIs that require no authentication:</p>
+                    <div class="api-card">
+                        <div class="api-item">
+                            <div class="api-name">FreeForexAPI</div>
+                            <div class="api-url">freeforexapi.com</div>
+                            <div class="api-desc">Fetches real-time exchange rates for 21 major and cross Forex pairs. Only currency pair codes (e.g., EURUSD) are included in requests.</div>
+                        </div>
+                        <div class="api-item">
+                            <div class="api-name">ExchangeRate-API</div>
+                            <div class="api-url">open.er-api.com</div>
+                            <div class="api-desc">Fetches daily rates for 160+ world currencies used in the converter. Only the base currency code (e.g., USD) is sent.</div>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        No personal data, device identifiers, or tracking information is transmitted to these services.
+                    </div>
+                </div>
+            </section>
+
+            <!-- Third-Party Libraries -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> Libraries</div>
+                    <h2>Third-Party Libraries</h2>
+                    <p>Charts are rendered using <strong>TradingView Lightweight Charts</strong>, an open-source library (MIT license) installed via npm and bundled locally with the extension.</p>
+                    <p>It does <strong>NOT</strong> load any external scripts, does <strong>NOT</strong> connect to TradingView servers, and does <strong>NOT</strong> transmit any data. All chart rendering happens entirely on your device.</p>
+                </div>
+            </section>
+
+            <!-- Permissions -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> Permissions</div>
+                    <h2>Permissions Used</h2>
+                    <div class="perm-grid">
+                        <div class="perm-item">
+                            <span class="perm-key">storage</span>
+                            <span class="perm-desc">Save your settings, watchlist, cached exchange rates, and accumulated rate history locally on your device. No data leaves your device.</span>
+                        </div>
+                        <div class="perm-item">
+                            <span class="perm-key">alarms</span>
+                            <span class="perm-desc">Schedule periodic background updates (every 1–5 minutes) to fetch fresh exchange rates, so data is up to date when you open the popup.</span>
+                        </div>
+                        <div class="perm-item">
+                            <span class="perm-key">host</span>
+                            <span class="perm-desc">Required to make HTTPS requests to <strong>freeforexapi.com</strong> and <strong>open.er-api.com</strong> — the two public APIs listed above. No other websites are accessed.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Deletion -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> Your Control</div>
+                    <h2>Data Deletion</h2>
+                    <p>You can delete all stored data at any time via <strong>Settings → Clear All Data</strong>. This removes all settings, watchlist, rate history, and cached data.</p>
+                    <p>Uninstalling the extension also removes all locally stored data completely.</p>
+                </div>
+            </section>
+
+            <!-- Disclaimer -->
+            <section>
+                <div class="card">
+                    <div class="section-label"><span class="dot"></span> Disclaimer</div>
+                    <h2>Financial Disclaimer</h2>
+                    <p>This extension does not provide financial advice, investment counseling, or trading recommendations. All trading and investment decisions should be made at your own risk after careful consideration.</p>
+                    <p>Exchange rates may be delayed or inaccurate due to external API services and volatile market conditions. This extension does not handle, store, or have access to your funds or brokerage accounts. It is an informational tool only.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AlphaGlance. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
